@@ -1,0 +1,8 @@
+{
+  "appId": "cl.manufacturasandina.maquitrack",
+  "appName": "MaquiTrack",
+  "webDir": "www",
+  "backgroundColor": "#13294b",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "always" }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "maquitrack",
+  "version": "1.0.0",
+  "description": "MaquiTrack – gestión y monitoreo de maquinaria mediante códigos QR (PWA + Android + iOS)",
+  "private": true,
+  "scripts": {
+    "postinstall": "node scripts/copy-vendor.js",
+    "dev": "npx serve www -l 3000",
+    "icons": "npx @capacitor/assets generate --iconBackgroundColor #13294b --splashBackgroundColor #13294b",
+    "add:android": "npx cap add android && npm run icons",
+    "add:ios": "npx cap add ios && npm run icons",
+    "sync": "npx cap sync",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^1.4.4"
+  }
+}
