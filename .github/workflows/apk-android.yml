@@ -1,0 +1,63 @@
+name: Generar APK Android
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Crear proyecto Android
+        run: npx cap add android
+
+      - name: Ícono y pantalla de inicio
+        run: npx @capacitor/assets generate --android --iconBackgroundColor '#13294b' --splashBackgroundColor '#13294b' || true
+
+      - name: Permiso de cámara (escáner QR)
+        run: |
+          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.CAMERA" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
+
+      - name: Sincronizar
+        run: npx cap sync android
+
+      - name: Compilar APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Renombrar
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk MaquiTrack.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MaquiTrack-apk
+          path: MaquiTrack.apk
+
+      - name: Publicar en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: MaquiTrack para Android (APK)
+          body: Descarga el archivo MaquiTrack.apk e instálalo en tu celular Android.
+          files: MaquiTrack.apk
+          make_latest: true
